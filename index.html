@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,701 +5,238 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101810">
 <title>Minecraft News</title>
-
 <style>
-:root{
- --bg:#101810;
- --panel:#1b281c;
- --green:#62d64b;
- --green2:#329d39;
- --text:#f0f5ed;
- --muted:#a3b2a1;
- --border:#344b35;
-}
+:root{--bg:#101810;--panel:#1b281c;--green:#62d64b;--green2:#329d39;--text:#f0f5ed;--muted:#a3b2a1;--border:#344b35}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
-}
-header{
- background:linear-gradient(135deg,#203b22,#111b12);
- border-bottom:3px solid var(--green2);
- padding:18px;
-}
-.top{
- max-width:1100px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:12px;
-}
-.logo{font-size:24px;font-weight:900;color:var(--green)}
-.logo span{color:white}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#203b22,#111b12);border-bottom:3px solid var(--green2);padding:18px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:900;color:var(--green)}.logo span{color:white}
 button,input,select,textarea{font:inherit}
-button{
- cursor:pointer;
- border:0;
- border-radius:7px;
- padding:10px 14px;
- background:var(--green2);
- color:white;
- font-weight:bold;
-}
-button:hover{filter:brightness(1.15)}
+button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;background:var(--green2);color:white;font-weight:bold}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.55;cursor:not-allowed}
 .lang{background:#304b31}
-.hero{
- max-width:1100px;
- margin:30px auto;
- padding:35px 20px;
- background:linear-gradient(120deg,#284b2b,#162519);
- border:1px solid var(--border);
- border-radius:12px;
- text-align:center;
-}
-.hero h1{font-size:clamp(28px,5vw,45px);margin:10px}
-.hero p{color:#c1d4bd;font-size:17px}
+.hero{max-width:1100px;margin:30px auto;padding:35px 20px;background:linear-gradient(120deg,#284b2b,#162519);border:1px solid var(--border);border-radius:12px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,45px);margin:10px}.hero p{color:#c1d4bd;font-size:17px}
 .container{max-width:1100px;margin:auto;padding:0 18px}
-.section-title{
- border-left:5px solid var(--green);
- padding-left:12px;
- margin:25px 0;
-}
+.section-title{border-left:5px solid var(--green);padding-left:12px;margin:25px 0}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-input,select,textarea{
- background:#172219;
- border:1px solid var(--border);
- color:white;
- border-radius:7px;
- padding:12px;
- outline:none;
-}
+input,select,textarea{background:#172219;border:1px solid var(--border);color:white;border-radius:7px;padding:12px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--green)}
 .search{flex:1;min-width:180px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.filter{background:#263628;color:#c9d8c6}
-.filter.active{background:var(--green2);color:white}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:18px;
-}
-.card{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:10px;
- overflow:hidden;
- transition:.2s;
-}
+.filter{background:#263628;color:#c9d8c6}.filter.active{background:var(--green2);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:var(--green)}
 .card img{width:100%;height:165px;object-fit:cover}
-.placeholder{
- height:165px;
- background:linear-gradient(135deg,#315a32,#182c1b);
- display:grid;
- place-items:center;
- font-size:55px;
-}
-.card-body{padding:16px}
-.tag{
- display:inline-block;
- background:#294b2b;
- color:#a5f397;
- border-radius:5px;
- padding:5px 9px;
- font-size:12px;
- margin-bottom:10px;
-}
-.card h3{margin:8px 0}
-.card p{color:var(--muted);line-height:1.5}
+.placeholder{height:165px;background:linear-gradient(135deg,#315a32,#182c1b);display:grid;place-items:center;font-size:55px}
+.card-body{padding:16px}.tag{display:inline-block;background:#294b2b;color:#a5f397;border-radius:5px;padding:5px 9px;font-size:12px;margin-bottom:10px}
+.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.5}
 .meta{color:#819180;font-size:12px;margin:8px 0}
-.like-btn{
- background:#42252a;
- color:#ff8293;
- margin-right:7px;
-}
-.like-btn.liked{
- background:#a32e48;
- color:white;
-}
-.read{margin-top:8px}
-.empty{
- text-align:center;
- padding:45px 10px;
- color:var(--muted);
- grid-column:1/-1;
-}
-footer{
- text-align:center;
- padding:30px 15px;
- color:var(--muted);
- margin-top:45px;
- border-top:1px solid var(--border);
-}
-.modal{
- display:none;
- position:fixed;
- inset:0;
- background:#000c;
- z-index:10;
- padding:15px;
- overflow:auto;
-}
-.modal.show{
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.modal-box{
- background:#19251a;
- border:1px solid var(--green2);
- border-radius:12px;
- padding:22px;
- width:100%;
- max-width:600px;
- max-height:90vh;
- overflow:auto;
-}
-.modal-box input,.modal-box select,.modal-box textarea{
- width:100%;
- margin:7px 0 14px;
-}
+.like-btn{background:#42252a;color:#ff8293;margin-right:7px}.like-btn.liked{background:#a32e48;color:white}
+.read{margin-top:8px}.empty{text-align:center;padding:45px 10px;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:30px 15px;color:var(--muted);margin-top:45px;border-top:1px solid var(--border)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;padding:15px;overflow:auto}
+.modal.show{display:flex;align-items:center;justify-content:center}
+.modal-box{background:#19251a;border:1px solid var(--green2);border-radius:12px;padding:22px;width:100%;max-width:600px;max-height:90vh;overflow:auto}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;margin:7px 0 14px}
 .modal-box textarea{min-height:100px;resize:vertical}
-.close{float:right;background:#3a493a}
-.secondary{background:#3a493a}
-.danger{background:#a83232}
-.admin-row{
- border:1px solid var(--border);
- padding:12px;
- border-radius:7px;
- margin:8px 0;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
-}
-.article-image{
- width:100%;
- border-radius:8px;
- max-height:300px;
- object-fit:cover;
-}
+.close{float:right;background:#3a493a}.secondary{background:#3a493a}.danger{background:#a83232}
+.admin-row{border:1px solid var(--border);padding:12px;border-radius:7px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.article-image{width:100%;border-radius:8px;max-height:300px;object-fit:cover}
 #articleText{white-space:pre-wrap;line-height:1.7;color:#d1dfce}
-@media(max-width:500px){
- .top{justify-content:center}
- .logo{width:100%;text-align:center}
- .hero{margin:18px 12px;padding:25px 12px}
-}
+.status{color:#a3b2a1;font-size:13px;min-height:18px}
+@media(max-width:500px){.top{justify-content:center}.logo{width:100%;text-align:center}.hero{margin:18px 12px;padding:25px 12px}.top>div:last-child{display:flex;gap:8px}.top button{padding:9px 11px}.admin-row{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="top">
+<header><div class="top">
   <div class="logo">⛏ MINECRAFT <span>NEWS</span></div>
-  <div>
-   <button class="lang" id="langBtn" onclick="toggleLanguage()">🇬🇧 EN</button>
-   <button onclick="openAdmin()" id="adminBtn">⚙ Админка</button>
-  </div>
- </div>
-</header>
-
+  <div><button class="lang" id="langBtn" onclick="toggleLanguage()">🇬🇧 EN</button> <button onclick="openAdmin()" id="adminBtn">⚙ Админка</button></div>
+</div></header>
 <section class="hero">
- <div style="font-size:45px">🟩 ⛏️ 🟫</div>
- <h1 id="heroTitle">Новости мира Minecraft</h1>
- <p id="heroDesc">Всё самое интересное о Minecraft Java, Bedrock, модах и обновлениях!</p>
+  <div style="font-size:45px">🟩 ⛏️ 🟫</div>
+  <h1 id="heroTitle">Новости мира Minecraft</h1>
+  <p id="heroDesc">Всё самое интересное о Minecraft Java, Bedrock, модах и обновлениях!</p>
 </section>
-
 <main class="container">
- <h2 class="section-title" id="newsTitle">📰 Последние новости</h2>
-
- <div class="toolbar">
-  <input class="search" id="search" type="search"
-   placeholder="🔎 Поиск новостей..." oninput="renderNews()">
-
-  <select id="sort" onchange="renderNews()">
-   <option value="new">Сначала новые</option>
-   <option value="old">Сначала старые</option>
-   <option value="likes">По лайкам</option>
-  </select>
- </div>
-
- <div class="filters">
-  <button class="filter active" onclick="setFilter('all',this)">Все</button>
-  <button class="filter" onclick="setFilter('news',this)">Новости</button>
-  <button class="filter" onclick="setFilter('java',this)">Java</button>
-  <button class="filter" onclick="setFilter('bedrock',this)">Bedrock</button>
-  <button class="filter" onclick="setFilter('mods',this)">Моды</button>
-  <button class="filter" onclick="setFilter('textures',this)">Текстуры</button>
- </div>
-
- <div class="grid" id="newsGrid"></div>
+  <h2 class="section-title" id="newsTitle">📰 Последние новости</h2>
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="🔎 Поиск новостей..." oninput="renderNews()">
+    <select id="sort" onchange="renderNews()"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="likes">По лайкам</option></select>
+  </div>
+  <div class="filters">
+    <button class="filter active" onclick="setFilter('all',this)">Все</button>
+    <button class="filter" onclick="setFilter('news',this)">Новости</button>
+    <button class="filter" onclick="setFilter('java',this)">Java</button>
+    <button class="filter" onclick="setFilter('bedrock',this)">Bedrock</button>
+    <button class="filter" onclick="setFilter('mods',this)">Моды</button>
+    <button class="filter" onclick="setFilter('textures',this)">Текстуры</button>
+  </div>
+  <div class="grid" id="newsGrid"><div class="empty">Загрузка новостей…</div></div>
 </main>
+<footer><div class="logo">MINECRAFT NEWS</div><p id="footerText">Фанатский новостной сайт Minecraft.</p><small>Minecraft is a trademark of Mojang Studios. Unofficial fan website.</small></footer>
 
-<footer>
- <div class="logo">MINECRAFT NEWS</div>
- <p id="footerText">Фанатский новостной сайт Minecraft.</p>
- <small>Minecraft is a trademark of Mojang Studios. Unofficial fan website.</small>
-</footer>
-
-<!-- Просмотр новости -->
-<div class="modal" id="articleModal">
- <div class="modal-box">
-  <button class="close" onclick="closeModal('articleModal')">✕</button>
-  <div id="articleContent"></div>
- </div>
-</div>
-
-<!-- Админ-панель -->
-<div class="modal" id="adminModal">
- <div class="modal-box">
+<div class="modal" id="articleModal"><div class="modal-box">
+  <button class="close" onclick="closeModal('articleModal')">✕</button><div id="articleContent"></div>
+</div></div>
+<div class="modal" id="adminModal"><div class="modal-box">
   <button class="close" onclick="closeModal('adminModal')">✕</button>
   <h2>⚙ Админ-панель</h2>
-
   <div id="loginArea">
-   <p>Введите пароль:</p>
-   <input id="adminPassword" type="password" placeholder="Пароль">
-   <button onclick="login()">Войти</button>
-   <p id="loginError"></p>
+    <p>Войди с помощью аккаунта Supabase:</p>
+    <label>Электронная почта</label><input id="adminEmail" type="email" autocomplete="username" placeholder="you@example.com">
+    <label>Пароль</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль">
+    <button onclick="login()">Войти</button><p class="status" id="loginError"></p>
   </div>
-
   <div id="adminArea" style="display:none">
-   <h3>➕ Добавить новость</h3>
-
-   <label>Заголовок на русском</label>
-   <input id="postTitle" placeholder="Название новости">
-
-   <label>Title in English</label>
-   <input id="postTitleEn" placeholder="News title">
-
-   <label>Категория</label>
-   <select id="postCategory">
-    <option value="news">Новости</option>
-    <option value="java">Java Edition</option>
-    <option value="bedrock">Bedrock Edition</option>
-    <option value="mods">Моды</option>
-    <option value="textures">Текстуры</option>
-   </select>
-
-   <label>Описание на русском</label>
-   <textarea id="postDescription" placeholder="Описание"></textarea>
-
-   <label>Description in English</label>
-   <textarea id="postDescriptionEn" placeholder="Description"></textarea>
-
-   <label>Полный текст новости на русском</label>
-   <textarea id="postContent" placeholder="Текст новости"></textarea>
-
-   <label>Full news text in English</label>
-   <textarea id="postContentEn" placeholder="Full news text"></textarea>
-
-   <label>Ссылка на изображение</label>
-   <input id="postImage" type="url" placeholder="https://example.com/image.jpg">
-
-   <button onclick="addNews()">Опубликовать новость</button>
-   <button class="secondary" onclick="logout()">Выйти</button>
-
-   <h3>🗑️ Управление новостями</h3>
-   <div id="adminList"></div>
+    <h3>➕ Добавить новость</h3>
+    <label>Заголовок на русском</label><input id="postTitle" placeholder="Название новости">
+    <label>Title in English</label><input id="postTitleEn" placeholder="News title">
+    <label>Категория</label><select id="postCategory">
+      <option value="news">Новости</option><option value="java">Java Edition</option><option value="bedrock">Bedrock Edition</option><option value="mods">Моды</option><option value="textures">Текстуры</option>
+    </select>
+    <label>Описание на русском</label><textarea id="postDescription" placeholder="Описание"></textarea>
+    <label>Description in English</label><textarea id="postDescriptionEn" placeholder="Description"></textarea>
+    <label>Полный текст новости на русском</label><textarea id="postContent" placeholder="Текст новости"></textarea>
+    <label>Full news text in English</label><textarea id="postContentEn" placeholder="Full news text"></textarea>
+    <label>Ссылка на изображение</label><input id="postImage" type="url" placeholder="https://example.com/image.jpg">
+    <button onclick="addNews()">Опубликовать новость</button> <button class="secondary" onclick="logout()">Выйти</button>
+    <p class="status" id="adminStatus"></p><h3>🗑️ Управление новостями</h3><div id="adminList"></div>
   </div>
- </div>
-</div>
+</div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-
-// ==================================
-// НАСТРОЙКИ
-// ==================================
-
-// Измени пароль перед публикацией.
-// В статическом сайте этот пароль не является секретным.
-const ADMIN_PASSWORD="craft2026";
+/* Настройки проекта Supabase */
+const SUPABASE_URL = "https://beixjggqwsklpzwshfoc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_03M-Kg73hYxwGDZUyKEPNg_cAHt4ktW";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const translations={
- ru:{
-  hero:"Новости мира Minecraft",
-  desc:"Всё самое интересное о Minecraft Java, Bedrock, модах и обновлениях!",
-  news:"📰 Последние новости",
-  admin:"⚙ Админка",
-  search:"🔎 Поиск новостей...",
-  footer:"Фанатский новостной сайт Minecraft.",
-  all:"Все",news:"Новости",java:"Java",bedrock:"Bedrock",
-  mods:"Моды",textures:"Текстуры",read:"Читать далее →",
-  empty:"Новостей пока нет. Загляни позже!",
-  new:"Сначала новые",old:"Сначала старые",likes:"По лайкам"
- },
- en:{
-  hero:"Minecraft World News",
-  desc:"Everything about Minecraft Java, Bedrock, mods and updates!",
-  news:"📰 Latest News",
-  admin:"⚙ Admin panel",
-  search:"🔎 Search news...",
-  footer:"A fan-made Minecraft news website.",
-  all:"All",news:"News",java:"Java",bedrock:"Bedrock",
-  mods:"Mods",textures:"Textures",read:"Read more →",
-  empty:"No news yet. Come back later!",
-  new:"Newest first",old:"Oldest first",likes:"Most liked"
- }
+ ru:{hero:"Новости мира Minecraft",desc:"Всё самое интересное о Minecraft Java, Bedrock, модах и обновлениях!",news:"📰 Последние новости",admin:"⚙ Админка",search:"🔎 Поиск новостей...",footer:"Фанатский новостной сайт Minecraft.",all:"Все",newsCat:"Новости",java:"Java",bedrock:"Bedrock",mods:"Моды",textures:"Текстуры",read:"Читать далее →",empty:"Новостей пока нет. Загляни позже!",new:"Сначала новые",old:"Сначала старые",likes:"По лайкам"},
+ en:{hero:"Minecraft World News",desc:"Everything about Minecraft Java, Bedrock, mods and updates!",news:"📰 Latest News",admin:"⚙ Admin panel",search:"🔎 Search news...",footer:"A fan-made Minecraft news website.",all:"All",newsCat:"News",java:"Java",bedrock:"Bedrock",mods:"Mods",textures:"Textures",read:"Read more →",empty:"No news yet. Come back later!",new:"Newest first",old:"Oldest first",likes:"Most liked"}
 };
+const categoryNames={news:{ru:"Новости",en:"News"},java:{ru:"Java Edition",en:"Java Edition"},bedrock:{ru:"Bedrock Edition",en:"Bedrock Edition"},mods:{ru:"Моды",en:"Mods"},textures:{ru:"Текстуры",en:"Textures"}};
+let news=[],likeRows=[],language="ru",currentFilter="all",isAdmin=false,visitorId=localStorage.getItem("minecraftVisitorId");
+if(!visitorId){visitorId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem("minecraftVisitorId",visitorId);}
 
-const categoryNames={
- news:{ru:"Новости",en:"News"},
- java:{ru:"Java Edition",en:"Java Edition"},
- bedrock:{ru:"Bedrock Edition",en:"Bedrock Edition"},
- mods:{ru:"Моды",en:"Mods"},
- textures:{ru:"Текстуры",en:"Textures"}
-};
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function validImage(url){try{const u=new URL(url);return ["http:","https:"].includes(u.protocol)?u.href:"";}catch(e){return "";}}
+function localized(obj){return obj?.[language]||obj?.ru||"";}
+function likeCount(id){return likeRows.filter(x=>Number(x.news_id)===Number(id)).length;}
+function isLiked(id){return likeRows.some(x=>Number(x.news_id)===Number(id)&&x.visitor_id===visitorId);}
 
-const defaultNews=[
- {
-  id:1,
-  category:"news",
-  date:"2026-12-28",
-  title:{ru:"Добро пожаловать на Minecraft News!",en:"Welcome to Minecraft News!"},
-  description:{
-   ru:"Добро пожаловать на наш фанатский портал новостей Minecraft.",
-   en:"Welcome to our Minecraft fan news portal."
-  },
-  content:{
-   ru:"Здесь будут появляться новости о Minecraft, обновления, моды и текстуры. Следите за новостями!",
-   en:"Here you will find Minecraft news, updates, mods and textures. Stay tuned!"
-  },
-  image:"",
-  likes:0
- },
- {
-  id:2,
-  category:"java",
-  date:"2026-12-27",
-  title:{ru:"Новости Minecraft Java Edition",en:"Minecraft Java Edition News"},
-  description:{
-   ru:"Следите за новостями и изменениями Java Edition.",
-   en:"Keep up with Java Edition news and changes."
-  },
-  content:{
-   ru:"Этот раздел предназначен для новостей Minecraft Java Edition.",
-   en:"This section is dedicated to Minecraft Java Edition news."
-  },
-  image:"",
-  likes:0
- },
- {
-  id:3,
-  category:"mods",
-  date:"2026-12-26",
-  title:{ru:"Моды для Minecraft",en:"Minecraft Mods"},
-  description:{
-   ru:"Открывайте новые возможности игры с модами.",
-   en:"Discover new ways to play with mods."
-  },
-  content:{
-   ru:"Здесь можно публиковать обзоры модов и ссылки на их официальные страницы.",
-   en:"Publish mod reviews and links to their official pages here."
-  },
-  image:"",
-  likes:0
- }
-];
-
-let news=[];
-let language="ru";
-let currentFilter="all";
-let isAdmin=false;
-
-function loadNews(){
- try{
-  const saved=localStorage.getItem("minecraftNews");
-  news=saved?JSON.parse(saved):defaultNews;
-  if(!Array.isArray(news))news=defaultNews;
- }catch(e){news=defaultNews;}
-}
-
-function saveNews(){
- try{
-  localStorage.setItem("minecraftNews",JSON.stringify(news));
- }catch(e){
-  alert("Не удалось сохранить новости.");
- }
-}
-
-function safeText(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function validImage(url){
- try{
-  const u=new URL(url);
-  return ["http:","https:"].includes(u.protocol)?u.href:"";
- }catch(e){return "";}
-}
-
-function getLiked(){
- try{
-  const value=JSON.parse(localStorage.getItem("minecraftLikedNews")||"[]");
-  return Array.isArray(value)?value:[];
- }catch(e){return [];}
-}
-
-function isLiked(id){
- return getLiked().includes(Number(id));
-}
-
-function toggleLike(id){
- const post=news.find(n=>Number(n.id)===Number(id));
- if(!post)return;
-
- let liked=getLiked();
- const postId=Number(id);
-
- if(liked.includes(postId)){
-  liked=liked.filter(x=>x!==postId);
-  post.likes=Math.max(0,Number(post.likes||0)-1);
- }else{
-  liked.push(postId);
-  post.likes=Number(post.likes||0)+1;
- }
-
- localStorage.setItem("minecraftLikedNews",JSON.stringify(liked));
- saveNews();
- renderNews();
-}
-
-function toggleLanguage(){
- language=language==="ru"?"en":"ru";
- const t=translations[language];
-
- document.documentElement.lang=language;
- document.getElementById("langBtn").textContent=
-  language==="ru"?"🇬🇧 EN":"🇷🇺 RU";
-
- document.getElementById("heroTitle").textContent=t.hero;
- document.getElementById("heroDesc").textContent=t.desc;
- document.getElementById("newsTitle").textContent=t.news;
- document.getElementById("adminBtn").textContent=t.admin;
- document.getElementById("search").placeholder=t.search;
- document.getElementById("footerText").textContent=t.footer;
-
- const buttons=document.querySelectorAll(".filter");
- const names=[t.all,t.news,t.java,t.bedrock,t.mods,t.textures];
- buttons.forEach((b,i)=>b.textContent=names[i]);
-
- const sort=document.getElementById("sort");
- sort.options[0].textContent=t.new;
- sort.options[1].textContent=t.old;
- sort.options[2].textContent=t.likes;
-
- renderNews();
- if(isAdmin)renderAdminList();
-}
-
-function setFilter(cat,button){
- currentFilter=cat;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderNews();
-}
-
-function renderNews(){
+async function loadData(){
  const grid=document.getElementById("newsGrid");
- const query=document.getElementById("search").value.toLowerCase().trim();
-
+ try{
+  const [newsResult,likesResult]=await Promise.all([
+   supabase.from("news").select("*").order("date",{ascending:false}).order("created_at",{ascending:false}),
+   supabase.from("likes").select("news_id,visitor_id")
+  ]);
+  if(newsResult.error)throw newsResult.error;
+  if(likesResult.error)throw likesResult.error;
+  news=newsResult.data||[];likeRows=likesResult.data||[];renderNews();
+  if(isAdmin)renderAdminList();
+ }catch(err){console.error(err);grid.innerHTML='<div class="empty">Не удалось загрузить данные. Проверь подключение Supabase и политики RLS.</div>';}
+}
+async function refreshLikes(){
+ const {data,error}=await supabase.from("likes").select("news_id,visitor_id");
+ if(error){console.error(error);return;}likeRows=data||[];renderNews();if(isAdmin)renderAdminList();
+}
+function toggleLanguage(){
+ language=language==="ru"?"en":"ru";const t=translations[language];
+ document.documentElement.lang=language;document.getElementById("langBtn").textContent=language==="ru"?"🇬🇧 EN":"🇷🇺 RU";
+ document.getElementById("heroTitle").textContent=t.hero;document.getElementById("heroDesc").textContent=t.desc;
+ document.getElementById("newsTitle").textContent=t.news;document.getElementById("adminBtn").textContent=t.admin;
+ document.getElementById("search").placeholder=t.search;document.getElementById("footerText").textContent=t.footer;
+ const names=[t.all,t.newsCat,t.java,t.bedrock,t.mods,t.textures];
+ document.querySelectorAll(".filter").forEach((b,i)=>b.textContent=names[i]);
+ const sort=document.getElementById("sort");sort.options[0].textContent=t.new;sort.options[1].textContent=t.old;sort.options[2].textContent=t.likes;
+ renderNews();if(isAdmin)renderAdminList();
+}
+function setFilter(cat,button){currentFilter=cat;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderNews();}
+function renderNews(){
+ const grid=document.getElementById("newsGrid"),query=document.getElementById("search").value.toLowerCase().trim();
  let filtered=news.filter(n=>{
-  const title=n.title?.[language]||n.title?.ru||"";
-  const desc=n.description?.[language]||n.description?.ru||"";
-  const content=n.content?.[language]||n.content?.ru||"";
-  const matches=(title+" "+desc+" "+content).toLowerCase().includes(query);
-  return matches&&(currentFilter==="all"||n.category===currentFilter);
+  const text=[localized(n.title),localized(n.description),localized(n.content)].join(" ").toLowerCase();
+  return text.includes(query)&&(currentFilter==="all"||n.category===currentFilter);
  });
-
  const sort=document.getElementById("sort").value;
- filtered.sort((a,b)=>{
-  if(sort==="likes")return Number(b.likes||0)-Number(a.likes||0);
-  if(sort==="old")return String(a.date).localeCompare(String(b.date));
-  return String(b.date).localeCompare(String(a.date));
- });
-
- if(!filtered.length){
-  grid.innerHTML=`<div class="empty">${translations[language].empty}</div>`;
-  return;
- }
-
+ filtered.sort((a,b)=>sort==="likes"?likeCount(b.id)-likeCount(a.id):sort==="old"?String(a.date).localeCompare(String(b.date)):String(b.date).localeCompare(String(a.date)));
+ if(!filtered.length){grid.innerHTML=`<div class="empty">${translations[language].empty}</div>`;return;}
  grid.innerHTML=filtered.map(n=>{
-  const title=n.title?.[language]||n.title?.ru||"";
-  const desc=n.description?.[language]||n.description?.ru||"";
-  const image=validImage(n.image||"");
-  const category=categoryNames[n.category]?.[language]||n.category;
-
-  return `
-   <article class="card">
-    ${image
-     ? `<img src="${safeText(image)}" alt="" loading="lazy"
-        onerror="this.style.display='none'">`
-     : `<div class="placeholder">🟩⛏️</div>`}
-
-    <div class="card-body">
-     <span class="tag">${safeText(category)}</span>
-     <div class="meta">${safeText(n.date)}</div>
-     <h3>${safeText(title)}</h3>
-     <p>${safeText(desc)}</p>
-
-     <button class="like-btn ${isLiked(n.id)?"liked":""}"
-      onclick="toggleLike(${Number(n.id)})">
-      ❤️ ${Number(n.likes||0)}
-     </button>
-
-     <button class="read"
-      onclick="openArticle(${Number(n.id)})">
-      ${translations[language].read}
-     </button>
-    </div>
-   </article>`;
+  const title=localized(n.title),desc=localized(n.description),image=validImage(n.image||""),category=categoryNames[n.category]?.[language]||n.category;
+  return `<article class="card">${image?`<img src="${safeText(image)}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">🟩⛏️</div>`}
+   <div class="card-body"><span class="tag">${safeText(category)}</span><div class="meta">${safeText(n.date)}</div><h3>${safeText(title)}</h3><p>${safeText(desc)}</p>
+   <button class="like-btn ${isLiked(n.id)?"liked":""}" onclick="toggleLike(${Number(n.id)})">❤️ ${likeCount(n.id)}</button>
+   <button class="read" onclick="openArticle(${Number(n.id)})">${translations[language].read}</button></div></article>`;
  }).join("");
 }
-
+async function toggleLike(id){
+ const liked=isLiked(id);let result;
+ if(liked)result=await supabase.from("likes").delete().eq("news_id",id).eq("visitor_id",visitorId);
+ else result=await supabase.from("likes").insert({news_id:id,visitor_id:visitorId});
+ if(result.error){alert("Не удалось изменить лайк: "+result.error.message);return;}
+ await refreshLikes();
+}
 function openArticle(id){
- const n=news.find(x=>Number(x.id)===Number(id));
- if(!n)return;
-
- const title=n.title?.[language]||n.title?.ru||"";
- const content=n.content?.[language]||n.content?.ru||"";
- const image=validImage(n.image||"");
-
- document.getElementById("articleContent").innerHTML=`
-  ${image?`<img class="article-image" src="${safeText(image)}" alt="">`:""}
-  <span class="tag">${safeText(categoryNames[n.category]?.[language]||n.category)}</span>
-  <div class="meta">${safeText(n.date)}</div>
-  <h2>${safeText(title)}</h2>
-  <div id="articleText">${safeText(content)}</div>
-  <p>
-   <button class="like-btn ${isLiked(n.id)?"liked":""}"
-    onclick="toggleLike(${Number(n.id)});openArticle(${Number(n.id)})">
-    ❤️ ${Number(n.likes||0)}
-   </button>
-  </p>
- `;
+ const n=news.find(x=>Number(x.id)===Number(id));if(!n)return;
+ const title=localized(n.title),content=localized(n.content),image=validImage(n.image||"");
+ document.getElementById("articleContent").innerHTML=`${image?`<img class="article-image" src="${safeText(image)}" alt="">`:""}
+ <span class="tag">${safeText(categoryNames[n.category]?.[language]||n.category)}</span><div class="meta">${safeText(n.date)}</div><h2>${safeText(title)}</h2>
+ <div id="articleText">${safeText(content)}</div><p><button class="like-btn ${isLiked(n.id)?"liked":""}" onclick="toggleLike(${Number(n.id)});">${"❤️ "+likeCount(n.id)}</button></p>`;
  document.getElementById("articleModal").classList.add("show");
 }
-
-function openAdmin(){
- document.getElementById("adminModal").classList.add("show");
-
- if(isAdmin){
-  document.getElementById("loginArea").style.display="none";
-  document.getElementById("adminArea").style.display="block";
-  renderAdminList();
- }
+function openAdmin(){document.getElementById("adminModal").classList.add("show");if(isAdmin)showAdmin();}
+function showAdmin(){document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").style.display="block";renderAdminList();}
+async function login(){
+ const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;
+ const errorEl=document.getElementById("loginError");errorEl.textContent="";
+ if(!email||!password){errorEl.textContent="Введи почту и пароль.";return;}
+ const {data,error}=await supabase.auth.signInWithPassword({email,password});
+ if(error){errorEl.textContent="Ошибка входа: "+error.message;return;}
+ const user=data.user;
+ const check=await supabase.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(check.error||!check.data){await supabase.auth.signOut();errorEl.textContent="Этот аккаунт не добавлен в admins.";return;}
+ isAdmin=true;showAdmin();document.getElementById("loginError").textContent="";
 }
-
-function login(){
- const password=document.getElementById("adminPassword").value;
-
- if(password===ADMIN_PASSWORD){
-  isAdmin=true;
-  document.getElementById("loginArea").style.display="none";
-  document.getElementById("adminArea").style.display="block";
-  document.getElementById("loginError").textContent="";
-  renderAdminList();
- }else{
-  document.getElementById("loginError").textContent="Неверный пароль!";
- }
-}
-
-function logout(){
- isAdmin=false;
- document.getElementById("adminArea").style.display="none";
- document.getElementById("loginArea").style.display="block";
- document.getElementById("adminPassword").value="";
-}
-
-function addNews(){
+async function logout(){await supabase.auth.signOut();isAdmin=false;document.getElementById("adminArea").style.display="none";document.getElementById("loginArea").style.display="block";document.getElementById("adminPassword").value="";}
+async function addNews(){
  if(!isAdmin)return;
-
- const title=document.getElementById("postTitle").value.trim();
- const titleEn=document.getElementById("postTitleEn").value.trim();
- const description=document.getElementById("postDescription").value.trim();
- const descriptionEn=document.getElementById("postDescriptionEn").value.trim();
- const content=document.getElementById("postContent").value.trim();
- const contentEn=document.getElementById("postContentEn").value.trim();
- const category=document.getElementById("postCategory").value;
- const image=validImage(document.getElementById("postImage").value.trim());
-
- if(!title||!description||!content){
-  alert("Заполни русский заголовок, описание и текст!");
-  return;
- }
-
- const newPost={
-  id:Date.now(),
-  category,
-  date:new Date().toISOString().slice(0,10),
-  title:{ru:title,en:titleEn||title},
-  description:{ru:description,en:descriptionEn||description},
-  content:{ru:content,en:contentEn||content},
-  image,
-  likes:0
- };
-
- news.unshift(newPost);
- saveNews();
-
- [
-  "postTitle","postTitleEn","postDescription",
-  "postDescriptionEn","postContent","postContentEn","postImage"
- ].forEach(id=>document.getElementById(id).value="");
-
- renderNews();
- renderAdminList();
- alert("Новость опубликована!");
+ const title=document.getElementById("postTitle").value.trim(),titleEn=document.getElementById("postTitleEn").value.trim();
+ const description=document.getElementById("postDescription").value.trim(),descriptionEn=document.getElementById("postDescriptionEn").value.trim();
+ const content=document.getElementById("postContent").value.trim(),contentEn=document.getElementById("postContentEn").value.trim();
+ const category=document.getElementById("postCategory").value,image=validImage(document.getElementById("postImage").value.trim());
+ if(!title||!description||!content){alert("Заполни русский заголовок, описание и текст!");return;}
+ const row={category,date:new Date().toISOString().slice(0,10),title:{ru:title,en:titleEn||title},description:{ru:description,en:descriptionEn||description},content:{ru:content,en:contentEn||content},image};
+ const {error}=await supabase.from("news").insert(row);
+ if(error){alert("Не удалось опубликовать: "+error.message);return;}
+ ["postTitle","postTitleEn","postDescription","postDescriptionEn","postContent","postContentEn","postImage"].forEach(id=>document.getElementById(id).value="");
+ await loadData();document.getElementById("adminStatus").textContent="Новость опубликована!";
 }
-
-function deleteNews(id){
- if(!isAdmin)return;
-
- if(!confirm("Точно удалить эту новость?"))return;
-
- news=news.filter(n=>Number(n.id)!==Number(id));
-
- let liked=getLiked().filter(x=>x!==Number(id));
- localStorage.setItem("minecraftLikedNews",JSON.stringify(liked));
-
- saveNews();
- renderNews();
- renderAdminList();
+async function deleteNews(id){
+ if(!isAdmin||!confirm("Точно удалить эту новость?"))return;
+ const {error}=await supabase.from("news").delete().eq("id",id);
+ if(error){alert("Не удалось удалить: "+error.message);return;}
+ await loadData();
 }
-
 function renderAdminList(){
- if(!isAdmin)return;
-
- const list=document.getElementById("adminList");
-
- list.innerHTML=news.map(n=>`
-  <div class="admin-row">
-   <span>${safeText(n.title?.ru||"Без названия")}</span>
-   <button class="danger"
-    onclick="deleteNews(${Number(n.id)})">🗑 Удалить</button>
-  </div>
- `).join("")||"Новостей пока нет.";
+ if(!isAdmin)return;const list=document.getElementById("adminList");
+ list.innerHTML=news.map(n=>`<div class="admin-row"><span>${safeText(n.title?.ru||"Без названия")}</span><button class="danger" onclick="deleteNews(${Number(n.id)})">🗑 Удалить</button></div>`).join("")||"Новостей пока нет.";
 }
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+document.querySelectorAll(".modal").forEach(modal=>modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show");}));
 
-function closeModal(id){
- document.getElementById(id).classList.remove("show");
-}
-
-document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{
-  if(e.target===modal)modal.classList.remove("show");
- });
-});
-
-loadNews();
-renderNews();
-
+(async function init(){
+ await loadData();
+ const {data}=await supabase.auth.getSession();
+ if(data.session){
+  const check=await supabase.from("admins").select("user_id").eq("user_id",data.session.user.id).maybeSingle();
+  if(check.data){isAdmin=true;showAdmin();}
+ }
+})();
 </script>
 </body>
 </html>
